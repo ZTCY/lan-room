@@ -27,6 +27,19 @@ const members = new Map(),
   chats = new Map(),
   attempts = new Map()
 let staging = 0
+// A client may receive the last byte before the file handle closes on Windows.
+const downloadWaiters = new Set()
+function waitForDownloadClose() {
+  return new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timeout)
+      downloadWaiters.delete(finish)
+      resolve()
+    }
+    const timeout = setTimeout(finish, 500)
+    downloadWaiters.add(finish)
+  })
+}
 let downloads = 0,
   cleaning = false,
   cacheVersion = 0
@@ -409,6 +422,8 @@ async function handle(req, res) {
     if (!post) return json(res, { bytes: used, count: files.size, version: cacheVersion })
     const b = await body(req)
     check(!u.away && b.confirmed === true, '請確認清理', 400)
+    if (downloads) await waitForDownloadClose()
+    check(!u.away, '請重新加入', 401)
     check(!cleaning && !active && !downloads, '正在傳輸檔案或清理中，請稍後再試', 409)
     check(b.version === cacheVersion, '附件已變更，請重新開啟清理視窗', 409)
     cleaning = true
@@ -548,6 +563,7 @@ async function handle(req, res) {
       throw err
     } finally {
       downloads--
+      if (!downloads) for (const notify of downloadWaiters) notify()
     }
   }
   check(false, '找不到頁面', 404)
