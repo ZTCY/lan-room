@@ -1,0 +1,27 @@
+name: macOS app
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/macos/**'
+      - '.github/workflows/mac.yml'
+permissions:
+  contents: read
+jobs:
+  universal:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test
+      - run: bash tools/macos/build.sh
+      - run: bash tools/macos/smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-universal
+          path: dist/*-macos-universal.zip*
+          compression-level: 0
+          retention-days: 3
