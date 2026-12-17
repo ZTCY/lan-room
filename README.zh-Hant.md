@@ -2,11 +2,19 @@
 
 [English](README.md) · [下載 ZIP](https://github.com/ZTCY/lan-room/releases/latest) · [MIT 授權](LICENSE)
 
-用一台電腦在區域網路建立臨時聊天室。同一網路的成員可以掃 QR Code 或開啟邀請連結，在瀏覽器裡群聊、私聊和傳送檔案。只有房主需要安裝 Node.js，無須註冊、安裝套件或連接雲端服務。
+用一台電腦在區域網路建立臨時聊天室。同一網路的成員可以掃 QR Code 或開啟邀請連結，在瀏覽器裡群聊、私聊和傳送檔案。Windows x64 單檔版已內建 Node.js，無須註冊、安裝套件或連接雲端服務。
 
 ![LAN Room 的公開聊天室、附件與在線成員](docs/room-zh.png)
 
-## 開房與加入
+## Windows x64 免安裝版
+
+[下載 LanRoom-v1.1.0-windows-x64.exe](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe) · [SHA-256 校驗碼](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe.sha256)
+
+雙擊 EXE 並保持終端機開啟。程式預設開放區網使用，若 8788 已被占用，會自動選擇可用連接埠。瀏覽器會自動開啟建房頁面，若未開啟，可複製終端機顯示的第一個網址。接著從下方第 2 步開始。
+
+EXE 尚未簽署，Windows 可能顯示未知發行者提示。可在 PowerShell 使用 `Get-FileHash` 比對 SHA-256 校驗碼。僅供本機測試時加上 `--local` 參數。
+
+## 從原始碼開房與加入
 
 請在主機安裝 **Node.js 24**，完整解壓縮後啟動。
 

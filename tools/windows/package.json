@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "node-win-x64": "24.24.0",
+    "postject": "1.0.0-alpha.6"
+  }
+}

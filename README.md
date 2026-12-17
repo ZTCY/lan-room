@@ -2,11 +2,19 @@
 
 [繁體中文](README.zh-Hant.md) · [Download ZIP](https://github.com/ZTCY/lan-room/releases/latest) · [MIT](LICENSE)
 
-Host a temporary chat room on one computer. People on the same network can scan a QR code or open an invite link to chat and exchange files in their browsers. Only the host needs Node.js. No account, cloud service, build step or package installation is required.
+Host a temporary chat room on one computer. People on the same network can scan a QR code or open an invite link to chat and exchange files in their browsers. The Windows x64 executable includes Node.js. No account, cloud service, build step or package installation is required.
 
 ![LAN Room showing a shared workshop file, direct messages and online members](docs/room-en.png)
 
-## Start a room
+## Windows x64 · one-file download
+
+[Download LanRoom-v1.1.0-windows-x64.exe](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe) · [SHA-256](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe.sha256)
+
+Double-click the EXE and keep its console open. The host page opens in your default browser. If it does not, copy the first URL printed in the console. The EXE starts in LAN mode and picks a free port if 8788 is busy. Continue at step 2 below.
+
+The executable is unsigned. Windows may show an unknown publisher warning. Compare the SHA-256 from PowerShell's `Get-FileHash` with the published checksum. For local-only mode, run the executable with `--local`. See [build instructions](tools/windows/README.md).
+
+## Run from source
 
 Use **Node.js 24** on the host. Extract the entire archive first.
 

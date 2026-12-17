@@ -1,4 +1,6 @@
 import http from 'node:http'
+import { isSea, getAsset } from 'node:sea'
+import { spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -8,9 +10,17 @@ import { Transform } from 'node:stream'
 import readline from 'node:readline'
 import { maxFileBytes as max, evictionCandidates } from './retention.mjs'
 
-const port = Number(process.env.PORT || 8788),
-  host = process.env.HOST || '127.0.0.1'
 import qrcode from './qrcode.mjs'
+const standalone = isSea()
+const options = new Set(process.argv.slice(1))
+if (standalone && (options.has('--licenses') || options.has('--version'))) {
+  console.log(getAsset(options.has('--licenses') ? 'licenses' : 'version', 'utf8'))
+  process.exit(0)
+}
+let port = standalone ? 8788 : Number(process.env.PORT || 8788)
+const host = standalone
+  ? options.has('--local') ? '127.0.0.1' : '0.0.0.0'
+  : process.env.HOST || '127.0.0.1'
 let pin = null,
   owner = null
 function roomPin(value = '') {
@@ -18,8 +28,6 @@ function roomPin(value = '') {
   check(typeof value === 'string' && /^[0-9]{4}$/.test(value), '請輸入 4 位數字或留空')
   return value
 }
-const authoritySuffix = port === 80 ? '' : ':' + port
-const localHosts = new Set(['localhost' + authoritySuffix, '127.0.0.1' + authoritySuffix])
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'lanroom-'))
 const members = new Map(),
   sessions = new Map(),
@@ -49,7 +57,7 @@ let used = 0,
 const assets = new Map(
   ['index.html', 'app.js', 'style.css'].map((f) => [
     '/' + f,
-    fs.readFileSync(new URL('./public/' + f, import.meta.url)),
+    standalone ? Buffer.from(getAsset(f)) : fs.readFileSync(new URL('./public/' + f, import.meta.url)),
   ]),
 )
 const addresses = () =>
@@ -328,6 +336,8 @@ async function handle(req, res) {
   // The LAN invitation uses a literal IPv4 address. Do not trust arbitrary DNS
   // names, even if the browser's Origin matches that name.
   const authority = req.headers.host?.toLowerCase()
+  const authoritySuffix = port === 80 ? '' : ':' + port
+  const localHosts = new Set(['localhost' + authoritySuffix, '127.0.0.1' + authoritySuffix])
   const local = req.socket.remoteAddress === '127.0.0.1' && localHosts.has(authority)
   check(local || authority === req.socket.localAddress + authoritySuffix, '來源不符', 403)
   if (req.headers.origin) check(req.headers.origin === 'http://' + authority, '來源不符', 403)
@@ -578,12 +588,32 @@ setInterval(() => {
   for (const [ip, t] of attempts) if (Date.now() - t.at(-1) >= 60000) attempts.delete(ip)
 }, 60000).unref()
 server.requestTimeout = 60 * 60 * 1000
-server.listen(port, host, () => {
-  console.log('LAN ROOM   http://127.0.0.1:' + port + '/room')
+server.on('error', (err) => {
+  if (standalone && port === 8788 && ['EADDRINUSE', 'EACCES'].includes(err.code)) {
+    port = 0
+    server.listen(port, host)
+    return
+  }
+  console.error('LAN Room could not start:', err.message)
+  if (standalone && process.stdin.isTTY) {
+    console.error('Press Enter to exit.')
+    process.stdin.once('data', () => process.exit(1))
+  } else process.exit(1)
+})
+server.once('listening', () => {
+  port = server.address().port
+  const url = 'http://127.0.0.1:' + port + '/room'
+  console.log('LAN ROOM   ' + url)
+  if (standalone && !options.has('--no-browser')) {
+    const browser = spawn(path.join(process.env.SystemRoot, 'explorer.exe'), [url], {windowsHide:true})
+    browser.on('error', () => console.log('Open the URL above in your browser.'))
+    browser.unref()
+  }
   for (const url of addresses()) console.log('LAN   ' + url)
   console.log('Open the localhost page to create a room with an optional 4-digit PIN.')
   console.log('Type CLEAR to clear public chat. Ctrl+C to stop.')
 })
+server.listen(port, host)
 if (process.stdin.isTTY)
   readline.createInterface({ input: process.stdin }).on('line', (s) => {
     if (s === 'CLEAR') clearRoom()
