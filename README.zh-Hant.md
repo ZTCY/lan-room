@@ -6,6 +6,14 @@
 
 ![LAN Room 的公開聊天室、附件與在線成員](docs/room-zh.png)
 
+## macOS 免安裝版
+
+[下載 LAN Room.app（ZIP）](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-macos-universal.zip) · [SHA-256 校驗碼](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-macos-universal.zip.sha256)
+
+適用於 macOS 13.5 或以上的 Apple Silicon 與 Intel Mac。解壓後雙擊 **LAN Room.app**，程式會用內建的 Node.js 啟動服務，在預設瀏覽器開啟建房頁面。從選單列的 **LAN Room** 可重新開啟頁面或結束房間。
+
+此版本只有臨時簽章，未使用 Apple Developer ID 簽署或經 Apple 公證，首次開啟可能被 Gatekeeper 攔截。[Mac 版建置與測試說明](tools/macos/README.md)。
+
 ## Windows x64 免安裝版
 
 [下載 LanRoom-v1.1.0-windows-x64.exe](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe) · [SHA-256 校驗碼](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe.sha256)

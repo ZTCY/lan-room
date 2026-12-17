@@ -6,6 +6,14 @@ Host a temporary chat room on one computer. People on the same network can scan 
 
 ![LAN Room showing a shared workshop file, direct messages and online members](docs/room-en.png)
 
+## macOS · Apple Silicon and Intel
+
+[Download LAN Room.app (ZIP)](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-macos-universal.zip) · [SHA-256](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-macos-universal.zip.sha256)
+
+On macOS 13.5 or later, unzip and double-click **LAN Room.app**. The bundled runtime starts the room server and the app opens your default browser. Use **LAN Room** in the menu bar to reopen the page or end the room. No separate Node.js installation is needed.
+
+This app has an ad-hoc signature only. It does not have an Apple Developer ID signature or notarization. Gatekeeper may block first launch. [Mac build and tests](tools/macos/README.md).
+
 ## Windows x64 · one-file download
 
 [Download LanRoom-v1.1.0-windows-x64.exe](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe) · [SHA-256](https://github.com/ZTCY/lan-room/releases/download/v1.1.0/LanRoom-v1.1.0-windows-x64.exe.sha256)
