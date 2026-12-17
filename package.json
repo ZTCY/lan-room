@@ -1,0 +1,16 @@
+{
+  "name": "lan-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temporary group chat, direct messages and resumable file transfers on a trusted LAN.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "repository": "github:ZTCY/lan-room"
+}

@@ -1,0 +1,16 @@
+node_modules/
+.env*
+*.log
+*.zip
+*.tmp
+*.pem
+*.key
+*.sqlite*
+Local-Console.txt
+uploads/
+data/
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

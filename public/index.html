@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>LAN Room</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="logo" viewBox="0 0 32 32"><path d="M5 13v6m5-11v16m6-20v24m6-19v14m5-10v6" stroke-width="3.5"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2m0-17a4 4 0 010 8m2 3q4 1 4 6"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M3 3l19 9-19 9 3-9zM6 12h15"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10m-5-5v10"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="invite" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M1 21q0-7 7-7t7 7m4-15v8m-4-4h8"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</svg>
+<div id="shell" hidden>
+<button id="shade" aria-label="關閉側欄"></button>
+<aside id="nav">
+<header><i><svg><use href="#logo"/></svg></i>LAN Room<button id="share" title="邀請成員"><svg><use href="#invite"/></svg></button></header>
+<nav><h3>文字頻道</h3><button id="room"><b>#</b> room <em hidden></em></button>
+<h3>私人訊息 <button id="newdm" title="開始私聊">＋</button></h3><div id="dms"></div></nav>
+<button class="lang" id="roomLang">English</button><button id="profile" title="修改暱稱"></button>
+</aside>
+<main>
+<header><button id="openNav" aria-label="頻道"><svg><use href="#menu"/></svg></button><b id="prefix">#</b><span id="title">room</span><small id="sub">公開聊天室</small><button hidden id="changePin" title="修改房間 PIN" aria-label="修改房間 PIN"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>PIN</button><button id="toggle" title="成員列表"><svg><use href="#people"/></svg><span id="count"></span></button><button id="exitRoom" title="退出" aria-label="退出"><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg></button></header>
+<section id="feed"><div id="intro"><strong id="mark">#</strong><h1></h1><p></p></div><div id="messages" role="log"></div></section>
+<div id="transfers"></div><div id="composer">
+<div id="attachment" hidden><span></span><button id="remove" title="移除附件">×</button></div>
+<div class="row"><input type="file" hidden id="file"><button id="attach" title="附上檔案"><svg><use href="#add"/></svg></button><textarea id="text" rows="1" maxlength="5000" aria-label="訊息"></textarea><button id="send" title="傳送"><svg><use href="#plane"/></svg></button></div>
+</div>
+<footer><span id="status" role="status"></span><span>單檔上限 1 GiB</span><button id="cacheBtn" hidden>清理緩存</button></footer>
+</main>
+<aside id="members"><header>成員<button id="close" aria-label="關閉">×</button></header><nav id="list"></nav></aside>
+</div>
+<dialog id="join"><form><button type="button" class="lang" id="joinLang">English</button>
+<i><svg><use href="#logo"/></svg></i><h1>加入 LAN Room</h1><p>使用預設 PIN 時，只需填寫暱稱。</p>
+<label>暱稱<input id="name" required maxlength="24" placeholder="你的顯示名稱" autocomplete="off"></label>
+<label id="codeLabel"><span>房間 PIN</span><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="留空使用 0000" autocomplete="off"></label>
+<div id="error" role="alert"></div><button class="primary">進入聊天室</button>
+</form></dialog>
+<dialog id="links"><button class="x" aria-label="關閉">×</button><h1>邀請成員</h1><p>電腦可開啟邀請連結，手機可掃碼加入。請連上同一區網，若有自訂 PIN，請另行告知。</p><div></div></dialog>
+<dialog id="cacheDialog" aria-labelledby="cacheTitle">
+<h1 id="cacheTitle">清理附件緩存</h1><p id="cacheStats"></p><p>附件總量超過 2 GiB 時，系統會自動移除最舊的附件，直到用量降至 80% 以下。</p>
+<p>將刪除本房間所有公開及私聊附件，無法復原。文字訊息與已下載的副本會保留。</p>
+<p id="cacheError" role="alert"></p>
+<div class="row"><button id="cacheCancel">取消</button><button id="cacheConfirm" disabled>確認清理</button></div>
+</dialog>
+<dialog id="exitDialog" aria-labelledby="exitTitle">
+<h1 id="exitTitle">退出聊天室</h1>
+<p id="exitNote"></p>
+<button id="leaveChat">退出聊天室</button>
+<button id="endRoom" hidden>結束房間</button>
+<button id="confirmEnd" hidden>確認結束並清空</button>
+<button id="cancelExit">取消</button>
+<p id="exitError" role="alert"></p>
+</dialog>
+<dialog id="pinDialog"><form id="pinForm">
+<h1>修改房間 PIN</h1><p>只影響新加入的成員，已加入的成員會保持連線。邀請 QR Code 不變。</p>
+<label>新 PIN（選填）<input id="newPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="留空恢復 0000" autocomplete="off"></label>
+<p>恢復預設後，知道網址的人只需填寫暱稱就能加入。</p>
+<div id="pinError" role="alert"></div><div class="row"><button type="button" id="cancelPin">取消</button><button id="savePin">恢復預設 0000</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
